@@ -356,9 +356,6 @@ app.use((req, res) => {
   res.status(404).json({ message: "The requested API route was not found." });
 });
 
-
-
-
 app.use((error, req, res, next) => {
   console.error("API error:", error.message);
   if (res.headersSent) return next(error);
