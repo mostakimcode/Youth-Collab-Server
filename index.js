@@ -342,6 +342,7 @@ app.get("/joined-events", verifyToken, async (req, res) => {
     const joins = await eventJoins.find({ userId: req.user.id }).toArray();
     if (joins.length === 0) return res.json({ events: [] });
 
+    
     const eventIds = joins.map((join) => join.eventId);
     const foundEvents = await events.find({ _id: { $in: eventIds } }).sort({ eventDate: 1 }).toArray();
     const joinedAtById = new Map(joins.map((join) => [String(join.eventId), join.joinedAt]));
