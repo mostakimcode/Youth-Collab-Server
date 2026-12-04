@@ -353,6 +353,7 @@ app.get("/joined-events", verifyToken, async (req, res) => {
   }
 });
 
+
 app.use((req, res) => {
   res.status(404).json({ message: "The requested API route was not found." });
 });
