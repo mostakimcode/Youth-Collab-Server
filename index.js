@@ -342,7 +342,6 @@ app.get("/joined-events", verifyToken, async (req, res) => {
     const joins = await eventJoins.find({ userId: req.user.id }).toArray();
     if (joins.length === 0) return res.json({ events: [] });
 
-    
     const eventIds = joins.map((join) => join.eventId);
     const foundEvents = await events.find({ _id: { $in: eventIds } }).sort({ eventDate: 1 }).toArray();
     const joinedAtById = new Map(joins.map((join) => [String(join.eventId), join.joinedAt]));
@@ -353,8 +352,6 @@ app.get("/joined-events", verifyToken, async (req, res) => {
     res.status(500).json({ message: "Unable to load your joined events." });
   }
 });
-
-
 app.use((req, res) => {
   res.status(404).json({ message: "The requested API route was not found." });
 });
